@@ -1,0 +1,1805 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HearHer｜听见妈妈 — 产品展示</title>
+<style>
+  :root {
+    --primary: #8d6658;
+    --accent: #d89183;
+    --ink: #3c3331;
+    --muted: #8d817c;
+    --paper: #fff8f4;
+    --border: #efd8cf;
+    --fs-eyebrow: 13px;
+    --fs-h1: clamp(42px, 5vw, 60px);
+    --fs-h2: clamp(32px, 3.7vw, 44px);
+    --fs-lead: clamp(17px, 1.6vw, 21px);
+    --fs-body: clamp(14px, 1.25vw, 17px);
+    --fs-small: 12px;
+    --fs-card-title: clamp(17px, 1.8vw, 22px);
+    --fs-card-body: 15px;
+    --lh-title: 1.16;
+    --lh-copy: 1.72;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    color: var(--ink);
+    background: #120f0e;
+  }
+
+  .slide {
+    min-height: 100vh;
+    width: 100vw;
+    scroll-snap-align: start;
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    align-items: center;
+    padding: clamp(42px, 5.4vh, 66px) clamp(56px, 6vw, 104px);
+    background:
+      linear-gradient(rgba(141,102,88,.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(141,102,88,.025) 1px, transparent 1px),
+      linear-gradient(145deg, #fffaf7 0%, #fff7f2 48%, #f6f1fb 100%);
+    background-size: 22px 22px, 22px 22px, auto;
+  }
+
+  .hero,
+  .slide--opening {
+    color: #fff;
+    grid-template-columns: 1.06fr .94fr;
+    background:
+      linear-gradient(90deg, rgba(18,12,10,.9), rgba(18,12,10,.62) 50%, rgba(18,12,10,.18)),
+      url("assets/reference-pic/intro-bg.jpg") center / cover;
+  }
+  .slide--opening {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 26px;
+    text-align: center;
+    background:
+      linear-gradient(90deg, rgba(15,10,8,.88), rgba(15,10,8,.56) 48%, rgba(15,10,8,.2)),
+      url("assets/reference-pic/intro-bg.jpg") center / cover,
+      linear-gradient(160deg, #0f0a08 0%, #1b1412 42%, #0b0909 100%);
+  }
+
+  .two-col {
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(42px, 5vw, 76px);
+  }
+
+  .copy { display: flex; flex-direction: column; gap: 22px; }
+  .eyebrow {
+    color: var(--accent);
+    font-size: var(--fs-eyebrow);
+    letter-spacing: 4px;
+    font-weight: 850;
+  }
+  .hero .eyebrow { color: #ffd9cf; }
+  h1 {
+    color: #fff;
+    font-size: var(--fs-h1);
+    line-height: 1.05;
+    font-weight: 900;
+    letter-spacing: 0;
+  }
+  h2 {
+    color: var(--primary);
+    font-size: var(--fs-h2);
+    line-height: var(--lh-title);
+    font-weight: 900;
+    letter-spacing: 0;
+  }
+  .lead {
+    font-size: var(--fs-lead);
+    line-height: var(--lh-copy);
+    font-weight: 640;
+  }
+  .body {
+    color: var(--muted);
+    font-size: var(--fs-body);
+    line-height: var(--lh-copy);
+  }
+  .strong-line {
+    color: var(--primary);
+    font-size: var(--fs-lead);
+    line-height: 1.65;
+    font-weight: 850;
+  }
+
+  .logo-mark {
+    width: 86px;
+    height: 86px;
+    border-radius: 26px;
+    overflow: hidden;
+    background: rgba(255,255,255,.92);
+    box-shadow: 0 24px 70px rgba(0,0,0,.2);
+    margin-bottom: 20px;
+  }
+  .breathing-ball {
+    position: relative;
+    width: clamp(124px, 14vmin, 170px);
+    height: clamp(124px, 14vmin, 170px);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(circle at 35% 30%, #fff4ed 0%, #e5a99c 42%, #8d6658 100%);
+    box-shadow: 0 0 80px rgba(216,145,131,.34), 0 0 160px rgba(216,145,131,.13);
+    animation: breathe 9s ease-in-out infinite;
+    isolation: isolate;
+  }
+  .breathing-ball::before,
+  .breathing-ball::after {
+    content: "";
+    position: absolute;
+    inset: -18%;
+    border-radius: inherit;
+    border: 1px solid rgba(255,229,220,.65);
+    opacity: 0;
+    transform: scale(.72);
+    animation: breatheRing 9s ease-in-out infinite;
+    z-index: -1;
+  }
+  .breathing-ball::after {
+    inset: -34%;
+    animation-delay: 1.2s;
+    border-color: rgba(216,145,131,.38);
+  }
+  .breathing-ball img {
+    width: 70%;
+    height: 70%;
+    border-radius: 0;
+    object-fit: cover;
+    mix-blend-mode: multiply;
+    filter: contrast(1.04) saturate(.98);
+  }
+  .opening-kicker {
+    color: rgba(255,255,255,.66);
+    font-size: var(--fs-eyebrow);
+    letter-spacing: 7px;
+  }
+  .opening-title {
+    max-width: 1100px;
+    color: #fff;
+    font-size: var(--fs-h1);
+    line-height: 1.26;
+    font-weight: 900;
+  }
+  .opening-title span { color: #ffd9cf; }
+  .opening-sub {
+    max-width: 880px;
+    color: rgba(255,255,255,.74);
+    font-size: var(--fs-lead);
+    line-height: var(--lh-copy);
+  }
+  .logo-mark img,
+  .screen-img,
+  .art-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .art-img {
+    max-height: 610px;
+    border-radius: 10px;
+    box-shadow: 0 28px 80px rgba(92,60,48,.13);
+  }
+  .art-contain { object-fit: contain; background: rgba(255,255,255,.5); padding: 22px; }
+
+  .line-list {
+    display: grid;
+    gap: 16px;
+    padding-left: 24px;
+    border-left: 4px solid rgba(216,145,131,.72);
+  }
+  .line-list p { color: var(--muted); font-size: var(--fs-body); line-height: var(--lh-copy); }
+  .line-list b { color: var(--ink); }
+
+  .device-stack {
+    position: relative;
+    min-height: 620px;
+  }
+  .render-phone-stack {
+    position: relative;
+    min-height: 620px;
+  }
+  .render-phone {
+    position: relative;
+    width: clamp(258px, 24vw, 326px);
+    aspect-ratio: 981 / 2000;
+    overflow: hidden;
+    border-radius: 48px;
+    background: transparent;
+    filter: drop-shadow(0 30px 64px rgba(80,50,40,.24));
+  }
+  .render-phone img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transform: scale(1.018);
+    transform-origin: center;
+  }
+  .render-phone.back {
+    position: absolute;
+    left: 0;
+    top: 70px;
+    transform: rotate(-5deg) scale(.9);
+    opacity: .78;
+  }
+  .render-phone.front {
+    position: absolute;
+    right: 16px;
+    top: 0;
+    transform: rotate(2deg);
+  }
+  .render-phone.ios2-device {
+    aspect-ratio: 430 / 920;
+    padding: 13px;
+    border-radius: 54px;
+    background: #171312;
+    overflow: visible;
+  }
+  .render-phone.ios2-device::before,
+  .flow-phone.rendered.ios2-device::before {
+    content: "";
+    position: absolute;
+    top: 28px;
+    left: 50%;
+    width: 31%;
+    height: 4.8%;
+    transform: translateX(-50%);
+    border-radius: 999px;
+    background: #080605;
+    z-index: 8;
+    display: block;
+  }
+  .render-phone.ios2-device .iphone-screen {
+    border-radius: 42px;
+  }
+  .render-phone.ios2-device img {
+    transform: none;
+  }
+  .render-phone.ios2-device img.hero-img {
+    width: 100%;
+    height: 132px;
+    object-fit: cover;
+  }
+  .iphone {
+    position: relative;
+    width: clamp(258px, 24vw, 326px);
+    aspect-ratio: 430 / 920;
+    padding: 13px;
+    border-radius: 54px;
+    background: #171312;
+    box-shadow: 0 30px 82px rgba(80,50,40,.25);
+  }
+  .iphone::before {
+    content: "";
+    position: absolute;
+    top: 28px;
+    left: 50%;
+    width: 31%;
+    height: 4.8%;
+    transform: translateX(-50%);
+    border-radius: 999px;
+    background: #080605;
+    z-index: 4;
+  }
+  .iphone-screen {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 42px;
+    background: var(--paper);
+  }
+  .ios.ios2 {
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 24% 10%, rgba(250,220,210,.5), transparent 34%),
+      linear-gradient(180deg, #fffaf7, #fff7f3 56%, #f9f4fb);
+  }
+  .ios-scroll {
+    height: calc(100% - 0px);
+    overflow: hidden;
+  }
+  .ios2 .top-space { height: 4px; }
+  .ios2 .hero-img {
+    width: 100%;
+    height: 132px;
+    object-fit: cover;
+    display: block;
+    border-radius: 22px;
+    border: 1px solid rgba(255,255,255,.62);
+    box-shadow: 0 14px 30px rgba(92,60,48,.08);
+  }
+  .ios2 .week-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 760;
+  }
+  .ios2 .week-grid span {
+    padding: 5px 0;
+    border-radius: 16px;
+  }
+  .ios2 .week-grid .today {
+    color: var(--primary);
+    background: rgba(250,220,210,.86);
+  }
+  .ios2 .pill-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .ios2 .pill-row span,
+  .ios-tags span {
+    padding: 5px 9px;
+    border-radius: 999px;
+    color: var(--primary);
+    background: rgba(250,220,210,.62);
+    font-size: 10px;
+    font-weight: 760;
+  }
+  .ios-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .ios2 .inline-login {
+    margin-top: 10px;
+    display: grid;
+    grid-template-columns: 34px 1fr auto;
+    gap: 8px;
+    align-items: center;
+    padding: 10px;
+    border-radius: 17px;
+    background: rgba(255,255,255,.55);
+    border: 1px solid rgba(239,216,207,.78);
+  }
+  .ios2 .inline-login i {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--primary);
+    background: rgba(250,220,210,.64);
+    font-style: normal;
+  }
+  .ios2 .inline-login b { display: block; font-size: 10px; }
+  .ios2 .inline-login span { color: var(--muted); font-size: 8px; line-height: 1.35; }
+  .ios2 .inline-login button {
+    border: 1px solid rgba(239,216,207,.88);
+    background: rgba(255,255,255,.74);
+    color: var(--primary);
+    border-radius: 999px;
+    padding: 5px 8px;
+    font-weight: 800;
+    font-size: 9px;
+  }
+  .ios2 .icon-mark {
+    font-size: 16px;
+    color: var(--primary);
+  }
+  .ios2 .scene-grid--six {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .ios2 .scene-grid--six .scene {
+    min-height: 64px;
+  }
+  .ios2 .voice-input {
+    display: grid;
+    grid-template-columns: 1fr 36px;
+    align-items: center;
+    gap: 8px;
+  }
+  .ios2 .mic {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--primary);
+    background: rgba(238,233,251,.75);
+    font-weight: 900;
+  }
+  .iphone.back {
+    position: absolute;
+    left: 0;
+    top: 70px;
+    transform: rotate(-5deg) scale(.9);
+    opacity: .78;
+  }
+  .iphone.front {
+    position: absolute;
+    right: 16px;
+    top: 0;
+    transform: rotate(2deg);
+  }
+  .hero-phone { justify-self: center; transform: rotate(4deg); }
+
+  .ios {
+    position: relative;
+    height: 100%;
+    padding: 34px 17px 72px;
+    background:
+      radial-gradient(circle at 22% 15%, rgba(250,220,210,.48), transparent 32%),
+      linear-gradient(180deg, #fffaf7, #fff7f3 58%, #f9f4fb);
+    font-size: 12px;
+  }
+  .status {
+    height: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 750;
+    margin-bottom: 18px;
+    padding: 0 4px;
+  }
+  .titlebar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .titlebar h3, .titlebar h4 {
+    color: var(--primary);
+    font-weight: 900;
+    line-height: 1.1;
+  }
+  .titlebar h3 { font-size: 24px; }
+  .titlebar h4 { font-size: 19px; }
+  .muted { color: var(--muted); line-height: 1.55; font-weight: 560; }
+  .section { margin-top: 15px; }
+  .segment {
+    display: flex;
+    gap: 4px;
+    padding: 5px;
+    height: 50px;
+    border-radius: 25px;
+    background: rgba(255,255,255,.65);
+    border: 1px solid rgba(239,216,207,.82);
+  }
+  .segment span {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    border-radius: 20px;
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .segment .on { color: #fff; background: rgba(141,102,88,.78); }
+  .scene-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .scene {
+    min-height: 72px;
+    padding: 11px;
+    border-radius: 18px;
+    background: rgba(255,255,255,.62);
+    border: 1px solid rgba(239,216,207,.72);
+  }
+  .scene.selected {
+    border: 2px solid rgba(216,145,131,.95);
+    background: rgba(255,250,248,.84);
+  }
+  .scene b { display: block; font-size: 13px; margin-bottom: 4px; }
+  .scene span { display: block; color: var(--muted); font-size: 9.5px; line-height: 1.35; }
+  .panel {
+    background: rgba(255,255,255,.72);
+    border: 1px solid rgba(239,216,207,.82);
+    border-radius: 22px;
+    padding: 15px;
+  }
+  .slider {
+    display: grid;
+    gap: 6px;
+    margin: 11px 0;
+  }
+  .slider label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .track {
+    height: 6px;
+    border-radius: 999px;
+    background: #f1d8cf;
+    position: relative;
+  }
+  .track i {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #f6d3c9, #d89183);
+  }
+  .track em {
+    position: absolute;
+    top: 50%;
+    width: 18px;
+    height: 18px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: #d89183;
+    box-shadow: 0 5px 12px rgba(216,145,131,.3);
+  }
+  .input {
+    height: 46px;
+    border-radius: 23px;
+    background: rgba(255,255,255,.74);
+    border: 1px solid rgba(239,216,207,.8);
+    display: flex;
+    align-items: center;
+    padding: 0 14px;
+    color: var(--muted);
+    margin-top: 12px;
+  }
+  .primary-btn {
+    width: 100%;
+    height: 52px;
+    border-radius: 26px;
+    border: 0;
+    background: var(--primary);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 900;
+    margin-top: 12px;
+  }
+  .tabbar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 64px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: center;
+    background: rgba(255,247,243,.92);
+    border-top: 1px solid rgba(239,216,207,.9);
+  }
+  .tabbar span {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 750;
+  }
+  .tabbar .on { color: var(--primary); }
+
+  .wide { align-content: center; }
+  .wide-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 42px;
+    margin-bottom: 42px;
+  }
+  .wide-head h2 { max-width: 880px; font-size: var(--fs-h2); }
+  .pill {
+    flex: 0 0 auto;
+    padding: 12px 20px;
+    border-radius: 999px;
+    color: var(--primary);
+    background: rgba(255,255,255,.74);
+    border: 1px solid rgba(239,216,207,.9);
+    font-weight: 850;
+  }
+
+  .flow-strip {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: clamp(12px, 1.25vw, 18px);
+  }
+  .flow-phone {
+    position: relative;
+    width: clamp(154px, 14.5vw, 210px);
+    aspect-ratio: 430 / 920;
+    padding: 7px;
+    border-radius: 34px;
+    background: #171312;
+    box-shadow: 0 18px 46px rgba(80,50,40,.17);
+  }
+  .flow-phone::before {
+    content: "";
+    position: absolute;
+    top: 15px;
+    left: 50%;
+    width: 31%;
+    height: 4.7%;
+    transform: translateX(-50%);
+    border-radius: 999px;
+    background: #080605;
+    z-index: 4;
+  }
+  .flow-phone .iphone-screen { border-radius: 28px; }
+  .flow-phone.rendered {
+    aspect-ratio: 981 / 2000;
+    padding: 0;
+    background: transparent;
+    overflow: visible;
+    border-radius: 0;
+    filter: drop-shadow(0 18px 46px rgba(80,50,40,.17));
+  }
+  .flow-phone.rendered::before { display: none; }
+  .flow-phone.rendered.ios2-device {
+    aspect-ratio: 430 / 920;
+    padding: 7px;
+    background: #171312;
+    border-radius: 34px;
+    overflow: visible;
+  }
+  .flow-phone.rendered.ios2-device::before {
+    top: 15px;
+    height: 4.7%;
+  }
+  .flow-phone.rendered .phone-screen {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 28px;
+  }
+  .flow-phone.rendered.ios2-device .phone-screen {
+    background: var(--paper);
+  }
+  .flow-phone.rendered .phone-screen img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transform: scale(1.04);
+    transform-origin: center;
+  }
+  .flow-phone.rendered.ios2-device .phone-screen img {
+    transform: none;
+  }
+  .flow-phone .ios { padding: 22px 9px 40px; font-size: 9px; }
+  .flow-phone .titlebar h4 { font-size: 13px; }
+  .flow-phone .status { font-size: 7px; margin-bottom: 9px; height: 14px; }
+  .flow-phone .panel { padding: 9px; border-radius: 14px; }
+  .flow-phone .scene { min-height: 44px; padding: 6px; border-radius: 11px; }
+  .flow-phone .scene b { font-size: 8px; margin-bottom: 2px; }
+  .flow-phone .scene span { font-size: 6px; }
+  .flow-phone .segment { height: 30px; padding: 3px; }
+  .flow-phone .segment span { font-size: 7px; border-radius: 12px; }
+  .flow-phone .muted { font-size: 7px; line-height: 1.35; }
+  .flow-phone .input { height: 28px; border-radius: 14px; padding: 0 8px; font-size: 7px; }
+  .flow-phone .primary-btn { height: 31px; border-radius: 16px; font-size: 8px; margin-top: 7px; }
+  .flow-phone .slider { margin: 7px 0; gap: 3px; }
+  .flow-phone .slider label { font-size: 7px; }
+  .flow-phone .track { height: 4px; }
+  .flow-phone .track em { width: 10px; height: 10px; }
+  .flow-step {
+    position: absolute;
+    top: -17px;
+    left: -10px;
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 900;
+    z-index: 5;
+  }
+  .flow-phone figcaption {
+    position: absolute;
+    left: 50%;
+    bottom: -62px;
+    width: 150%;
+    transform: translateX(-50%);
+    text-align: center;
+  }
+  .flow-phone figcaption b { display: block; font-size: 13px; margin-bottom: 4px; }
+  .flow-phone figcaption span { color: var(--muted); font-size: 11px; font-weight: 650; }
+  .flow-phone .tabbar { height: 36px; }
+  .flow-phone .tabbar span { font-size: 7px; }
+  .flow-phone .scene-grid { gap: 7px; }
+  .flow-phone .ios2 .hero-img { height: 74px; border-radius: 11px; }
+  .flow-phone.rendered.ios2-device .phone-screen img.recovery-hero {
+    width: 100%;
+    height: 74px;
+    display: block;
+    object-fit: cover;
+    transform: none;
+    border-radius: 11px;
+    border: 1px solid rgba(255,255,255,.62);
+    box-shadow: 0 8px 18px rgba(92,60,48,.08);
+  }
+  .flow-phone .ios2 .week-grid { font-size: 6px; gap: 2px; }
+  .flow-phone .ios2 .week-grid span { padding: 3px 0; border-radius: 9px; }
+  .flow-phone .ios2 .pill-row { gap: 3px; }
+  .flow-phone .ios2 .pill-row span,
+  .flow-phone .ios-tags span { font-size: 6px; padding: 3px 5px; }
+  .flow-phone .ios2 .inline-login { grid-template-columns: 20px 1fr auto; padding: 5px; gap: 4px; border-radius: 10px; }
+  .flow-phone .ios2 .inline-login i { width: 18px; height: 18px; font-size: 8px; }
+  .flow-phone .ios2 .inline-login b { font-size: 6px; }
+  .flow-phone .ios2 .inline-login span { font-size: 5px; }
+  .flow-phone .ios2 .inline-login button { font-size: 5px; padding: 3px 4px; }
+  .flow-phone .ios2 .scene-grid--six { gap: 5px; }
+  .flow-phone .ios2 .scene-grid--six .scene { min-height: 37px; }
+  .flow-phone .ios2 .voice-input { grid-template-columns: 1fr 22px; gap: 4px; }
+  .flow-phone .ios2 .mic { width: 20px; height: 20px; font-size: 9px; }
+  .flow-phone .ios-tags { gap: 3px; }
+  .breath-text {
+    text-align: center;
+    color: var(--primary);
+    font-weight: 900;
+    font-size: 10px;
+  }
+  .ios-control-row {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+    overflow: hidden;
+  }
+  .ios-control-row > div {
+    flex: 0 0 72px;
+    border-radius: 12px;
+    padding: 7px;
+    background: rgba(255,255,255,.62);
+    border: 1px solid rgba(239,216,207,.8);
+  }
+  .ios-control-row b {
+    display: block;
+    font-size: 7px;
+    margin-bottom: 3px;
+  }
+  .ios-control-row span {
+    display: block;
+    color: var(--muted);
+    font-size: 6px;
+    line-height: 1.35;
+  }
+
+  .ios2 .hh-appbar {
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    margin-bottom: 10px;
+  }
+  .ios2 .hh-appbar b {
+    color: var(--primary);
+    font-size: 16px;
+    font-weight: 900;
+  }
+  .ios2 .hh-appbar i {
+    position: absolute;
+    left: 0;
+    width: 24px;
+    height: 24px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: var(--primary);
+    background: rgba(255,255,255,.54);
+    border: 1px solid rgba(239,216,207,.7);
+    font-style: normal;
+    font-weight: 900;
+  }
+  .ios2 .status-card {
+    background: #fff8f6;
+    border: 1px solid rgba(239,228,222,.9);
+    border-radius: 24px;
+    box-shadow: 0 10px 24px rgba(61,51,47,.05);
+  }
+  .ios2 .status-card.soft { background: rgba(255,253,249,.72); }
+  .ios2 .ios-card-title {
+    color: var(--primary);
+    font-size: 18px;
+    font-weight: 900;
+    line-height: 1.15;
+  }
+  .ios2 .summary-copy {
+    color: rgba(60,51,49,.78);
+    font-size: 11px;
+    line-height: 1.45;
+    font-weight: 700;
+  }
+  .ios2 .outline-btn {
+    width: 100%;
+    height: 42px;
+    border-radius: 21px;
+    border: 1px solid rgba(211,195,190,.95);
+    color: var(--primary);
+    background: rgba(255,255,255,.42);
+    font-weight: 900;
+  }
+  .ios2 .scene-icon {
+    display: block;
+    height: 20px;
+    color: var(--primary);
+    font-size: 14px;
+    line-height: 20px;
+    margin-bottom: 8px;
+  }
+  .ios2 .slider-card-title {
+    text-align: center;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 850;
+    margin-bottom: 12px;
+  }
+  .ios2 .ios-note {
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.45;
+    font-weight: 650;
+  }
+  .ios2 .duration-picker {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .ios2 .duration-picker span,
+  .ios2 .secondary-pill {
+    display: grid;
+    place-items: center;
+    height: 34px;
+    border-radius: 999px;
+    color: var(--primary);
+    background: rgba(255,255,255,.66);
+    border: 1px solid rgba(239,216,207,.82);
+    font-size: 10px;
+    font-weight: 850;
+  }
+  .ios2 .duration-picker .on,
+  .ios2 .secondary-pill.on {
+    color: #fff;
+    background: rgba(141,102,88,.82);
+    border-color: rgba(141,102,88,.12);
+  }
+  .ios2 .breath-progress {
+    width: 128px;
+    height: 4px;
+    margin: 7px auto 0;
+    border-radius: 999px;
+    background: var(--border);
+    overflow: hidden;
+  }
+  .ios2 .breath-progress i {
+    display: block;
+    width: 42%;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--primary);
+  }
+  .ios2 .change-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    color: var(--ink);
+    font-size: 11px;
+    line-height: 1.3;
+    font-weight: 760;
+  }
+  .ios2 .change-row span {
+    color: var(--primary);
+    font-weight: 850;
+    white-space: nowrap;
+  }
+  .ios2 .save-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 9px;
+  }
+  .ios2 .save-actions button {
+    height: 34px;
+    border-radius: 17px;
+    border: 1px solid rgba(249,219,209,.95);
+    color: var(--ink);
+    background: rgba(255,255,255,.62);
+    font-size: 9px;
+    font-weight: 850;
+  }
+
+  .flow-phone .ios2 .hh-appbar {
+    height: 18px;
+    margin-bottom: 7px;
+  }
+  .flow-phone .ios2 .hh-appbar b { font-size: 11px; }
+  .flow-phone .ios2 .hh-appbar i {
+    width: 17px;
+    height: 17px;
+    font-size: 8px;
+  }
+  .flow-phone .ios2 .ios-card-title { font-size: 11px; }
+  .flow-phone .ios2 .summary-copy { font-size: 7px; }
+  .flow-phone .ios2 .outline-btn {
+    height: 26px;
+    border-radius: 13px;
+    font-size: 7px;
+  }
+  .flow-phone .ios2 .scene-icon {
+    height: 12px;
+    font-size: 8px;
+    line-height: 12px;
+    margin-bottom: 4px;
+  }
+  .flow-phone .ios2 .slider-card-title {
+    font-size: 8px;
+    margin-bottom: 5px;
+  }
+  .flow-phone .ios2 .ios-note { font-size: 6px; }
+  .flow-phone .ios2 .duration-picker { gap: 4px; }
+  .flow-phone .ios2 .duration-picker span,
+  .flow-phone .ios2 .secondary-pill {
+    height: 20px;
+    font-size: 6px;
+  }
+  .flow-phone .ios2 .breath-progress {
+    width: 64px;
+    height: 3px;
+    margin-top: 4px;
+  }
+  .flow-phone .ios2 .change-row {
+    font-size: 6.5px;
+    gap: 4px;
+  }
+  .flow-phone .ios2 .save-actions {
+    gap: 4px;
+    margin-top: 5px;
+  }
+  .flow-phone .ios2 .save-actions button {
+    height: 20px;
+    border-radius: 10px;
+    font-size: 5.8px;
+  }
+
+  .orb {
+    width: 82px;
+    height: 82px;
+    border-radius: 50%;
+    margin: 16px auto 14px;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(circle at 35% 30%, #fff, #f0c8bf 48%, #d89183 100%);
+    box-shadow: 0 0 44px rgba(216,145,131,.36);
+    animation: breathe 9s ease-in-out infinite;
+  }
+  .play {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    background: rgba(141,102,88,.82);
+    font-size: 9px;
+    font-weight: 900;
+  }
+  @keyframes breathe {
+    0%,100% { transform: translateY(0) scale(1); }
+    42% { transform: translateY(-7px) scale(1.12); }
+    62% { transform: translateY(-2px) scale(1); }
+  }
+  @keyframes breatheRing {
+    0%,20% { opacity: 0; transform: scale(.7); }
+    40% { opacity: .75; transform: scale(1.04); }
+    72%,100% { opacity: 0; transform: scale(1.32); }
+  }
+
+  .logic {
+    display: grid;
+    gap: 0;
+  }
+  .logic div {
+    padding: 26px 0;
+    border-top: 1px solid rgba(141,102,88,.2);
+  }
+  .logic div:last-child { border-bottom: 1px solid rgba(141,102,88,.2); }
+  .logic b {
+    color: var(--accent);
+    font-size: var(--fs-card-title);
+    letter-spacing: 3px;
+  }
+  .logic p {
+    margin-top: 10px;
+    color: var(--ink);
+    font-size: var(--fs-card-title);
+    line-height: 1.5;
+    font-weight: 760;
+  }
+
+  .risk-row, .moat-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .risk-row span, .moat-row span {
+    padding: 10px 15px;
+    border-radius: 999px;
+    color: var(--primary);
+    background: rgba(255,255,255,.74);
+    border: 1px solid rgba(239,216,207,.9);
+    font-weight: 850;
+  }
+
+  .compare-lines {
+    display: grid;
+    gap: 0;
+    margin-top: 10px;
+  }
+  .compare-lines div {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    gap: 28px;
+    align-items: center;
+    padding: 26px 0;
+    border-top: 1px solid rgba(141,102,88,.18);
+  }
+  .compare-lines div:last-child { border-bottom: 1px solid rgba(141,102,88,.18); }
+  .compare-lines p { color: var(--muted); font-size: var(--fs-body); font-weight: 850; }
+  .compare-lines b { color: var(--ink); font-size: clamp(21px, 2.1vw, 28px); line-height: 1.42; }
+  .compare-lines .active p, .compare-lines .active b { color: var(--primary); }
+  .moat-row { margin-top: 42px; }
+
+  .ending {
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    background:
+      linear-gradient(90deg, rgba(20,14,12,.93), rgba(20,14,12,.72) 48%, rgba(20,14,12,.26)),
+      url("assets/reference-pic/today-bg.jpg") center / cover;
+  }
+  .ending .copy { align-items: center; max-width: 840px; }
+  .ending h2 { color: #fff; font-size: var(--fs-h1); }
+  .ending .lead { color: #ffd9cf; font-size: var(--fs-card-title); font-weight: 850; }
+  .ending .body { color: rgba(255,255,255,.72); max-width: 720px; }
+
+  .counter {
+    position: fixed;
+    right: 24px;
+    bottom: 22px;
+    z-index: 50;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.7);
+    color: var(--muted);
+    font-size: var(--fs-small);
+    font-weight: 800;
+    backdrop-filter: blur(10px);
+  }
+  .slide-dots {
+    position: fixed;
+    right: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 60;
+    display: grid;
+    gap: 13px;
+    padding: 8px 6px;
+  }
+  .slide-dots .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 0;
+    background: rgba(141,102,88,.2);
+    transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+  }
+  .slide-dots .dot.active {
+    background: var(--primary);
+    transform: scale(1.18);
+    box-shadow: 0 8px 20px rgba(141,102,88,.28);
+  }
+  .support-layout {
+    display: grid;
+    grid-template-columns: .92fr 1.08fr;
+    gap: clamp(42px, 5vw, 82px);
+    align-items: center;
+  }
+  .support-metrics {
+    display: grid;
+    gap: 14px;
+  }
+  .metric-line {
+    padding: 22px 24px;
+    border-radius: 10px;
+    background: rgba(255,255,255,.64);
+    border: 1px solid rgba(239,216,207,.84);
+    box-shadow: 0 14px 42px rgba(92,60,48,.06);
+  }
+  .metric-line strong {
+    color: var(--primary);
+    display: block;
+    font-size: var(--fs-card-title);
+    line-height: 1.25;
+    font-weight: 900;
+    margin-bottom: 8px;
+  }
+  .metric-line span {
+    color: var(--muted);
+    display: block;
+    font-size: var(--fs-card-body);
+    line-height: 1.65;
+    font-weight: 650;
+  }
+  .support-notes {
+    margin-top: 24px;
+    display: grid;
+    gap: 12px;
+  }
+  .support-notes p {
+    color: var(--muted);
+    font-size: var(--fs-small);
+    line-height: 1.68;
+  }
+  .support-notes b { color: var(--ink); }
+  .mini-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .mini-tags span {
+    padding: 9px 13px;
+    border-radius: 999px;
+    color: var(--primary);
+    background: rgba(255,255,255,.68);
+    border: 1px solid rgba(239,216,207,.86);
+    font-size: 13px;
+    font-weight: 850;
+  }
+  .ai-layout {
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    gap: 48px;
+    align-items: center;
+  }
+  .ai-chain { display: grid; gap: 13px; margin-top: 10px; }
+  .ai-node {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 16px;
+    align-items: center;
+  }
+  .ai-node i {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    font-style: normal;
+    font-weight: 900;
+  }
+  .ai-node b { display: block; color: var(--ink); font-size: 17px; margin-bottom: 4px; }
+  .ai-node span { color: var(--muted); font-size: 14px; line-height: 1.55; }
+  .safety-card {
+    padding: 32px;
+    border-radius: 10px;
+    background: rgba(255,255,255,.72);
+    border: 1px solid rgba(239,216,207,.85);
+    box-shadow: 0 20px 62px rgba(92,60,48,.1);
+  }
+  .safety-card h3 { color: var(--primary); font-size: 24px; margin-bottom: 14px; }
+  .safety-card p { color: var(--muted); font-size: var(--fs-body); line-height: var(--lh-copy); }
+  .safety-list { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .safety-list span {
+    padding: 8px 12px;
+    border-radius: 999px;
+    color: var(--primary);
+    background: rgba(250,220,210,.55);
+    font-size: 13px;
+    font-weight: 800;
+  }
+  .science-source {
+    margin-top: 18px;
+    color: var(--muted);
+    font-size: var(--fs-small);
+    line-height: 1.6;
+  }
+  .science-frame {
+    align-content: center;
+  }
+  .science-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 34px;
+  }
+  .science-card {
+    min-height: 245px;
+    padding: 28px 26px;
+    border-radius: 10px;
+    background: rgba(255,255,255,.68);
+    border: 1px solid rgba(239,216,207,.84);
+    box-shadow: 0 18px 54px rgba(92,60,48,.08);
+  }
+  .science-card .num {
+    color: var(--accent);
+    font-size: var(--fs-small);
+    font-weight: 900;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+  }
+  .science-card h3 {
+    color: var(--primary);
+    font-size: var(--fs-card-title);
+    line-height: 1.3;
+    margin-bottom: 14px;
+  }
+  .science-card p {
+    color: var(--muted);
+    font-size: var(--fs-card-body);
+    line-height: var(--lh-copy);
+  }
+  .flow-note {
+    margin-top: 76px;
+    text-align: center;
+    color: var(--muted);
+    font-size: var(--fs-small);
+    font-weight: 700;
+  }
+  .phone-title {
+    color: var(--primary);
+    font-size: 18px;
+    margin-bottom: 12px;
+  }
+  .phone-title-small {
+    color: var(--primary);
+    font-size: 13px;
+  }
+  .phone-calendar {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 700;
+  }
+  .phone-chip {
+    font-size: 10px;
+    padding: 5px 10px;
+  }
+  .breath-caption {
+    text-align: center;
+    color: var(--primary);
+    font-size: 9px;
+    font-weight: 850;
+  }
+
+
+  .market-grid,
+  .timeline-matrix,
+  .knowledge-map,
+  .member-grid,
+  .mode-grid,
+  .business-grid,
+  .value-grid {
+    display: grid;
+    gap: 14px;
+  }
+  .market-grid { grid-template-columns: repeat(3, 1fr); }
+  .timeline-matrix { grid-template-columns: repeat(4, 1fr); }
+  .knowledge-map { grid-template-columns: repeat(3, 1fr); }
+  .member-grid,
+  .mode-grid,
+  .business-grid,
+  .value-grid { grid-template-columns: repeat(2, 1fr); }
+  .matrix-card,
+  .soft-card {
+    min-height: 154px;
+    padding: 22px;
+    border-radius: 12px;
+    background: rgba(255,255,255,.68);
+    border: 1px solid rgba(239,216,207,.86);
+    box-shadow: 0 16px 48px rgba(92,60,48,.07);
+  }
+  .matrix-card b,
+  .soft-card b {
+    display: block;
+    color: var(--primary);
+    font-size: var(--fs-card-title);
+    line-height: 1.25;
+    margin-bottom: 12px;
+  }
+  .matrix-card span,
+  .soft-card span {
+    display: inline-block;
+    margin: 0 6px 7px 0;
+    padding: 6px 9px;
+    border-radius: 999px;
+    color: var(--primary);
+    background: rgba(250,220,210,.58);
+    font-size: 12px;
+    font-weight: 820;
+  }
+  .matrix-card p,
+  .soft-card p {
+    color: var(--muted);
+    font-size: var(--fs-card-body);
+    line-height: 1.62;
+  }
+  .action-gallery {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .action-tile {
+    min-height: 112px;
+    padding: 10px;
+    text-align: center;
+    border-radius: 16px;
+  }
+  .action-tile img {
+    width: 100%;
+    height: 72px;
+    object-fit: contain;
+    animation: breathe 8s ease-in-out infinite;
+  }
+  .action-tile b {
+    display: block;
+    color: var(--primary);
+    font-size: 11px;
+    margin-top: 6px;
+  }
+  .placeholder-action {
+    height: 72px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    color: var(--muted);
+    background: rgba(250,220,210,.38);
+    font-weight: 850;
+  }
+  .music-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .music-tags span {
+    padding: 8px 11px;
+    border-radius: 999px;
+    color: var(--primary);
+    background: rgba(255,255,255,.72);
+    border: 1px solid rgba(239,216,207,.86);
+    font-size: 12px;
+    font-weight: 850;
+  }
+  .value-quote {
+    margin-top: 28px;
+    padding: 30px;
+    border-left: 5px solid var(--accent);
+    background: rgba(255,255,255,.58);
+    color: var(--primary);
+    font-size: var(--fs-lead);
+    line-height: 1.7;
+    font-weight: 850;
+  }
+  .timeline-board {
+    position: relative;
+    padding-top: 28px;
+  }
+  .timeline-line {
+    position: absolute;
+    left: 4%;
+    right: 4%;
+    top: 86px;
+    height: 4px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgba(216,145,131,.2), rgba(216,145,131,.75), rgba(141,102,88,.24));
+  }
+  .timeline-row {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 12px;
+    align-items: start;
+  }
+  .timeline-node {
+    min-height: 292px;
+    padding: 18px 14px;
+    border-radius: 16px;
+    background: rgba(255,255,255,.68);
+    border: 1px solid rgba(239,216,207,.86);
+    box-shadow: 0 16px 48px rgba(92,60,48,.07);
+  }
+  .timeline-node::before {
+    content: "";
+    display: block;
+    width: 18px;
+    height: 18px;
+    margin: -1px auto 18px;
+    border-radius: 50%;
+    background: var(--primary);
+    box-shadow: 0 0 0 8px rgba(250,220,210,.72);
+  }
+  .timeline-node b {
+    display: block;
+    color: var(--primary);
+    font-size: clamp(15px, 1.2vw, 18px);
+    line-height: 1.25;
+    margin-bottom: 12px;
+    text-align: center;
+  }
+  .timeline-node p {
+    margin-bottom: 10px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.55;
+    font-weight: 680;
+  }
+  .timeline-node span {
+    display: inline-block;
+    margin: 0 4px 6px 0;
+    padding: 5px 8px;
+    border-radius: 999px;
+    color: var(--primary);
+    background: rgba(250,220,210,.58);
+    font-size: 11px;
+    font-weight: 820;
+  }
+  .phone-pair {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+  }
+  .phone-pair .render-phone {
+    position: relative;
+    width: clamp(210px, 18vw, 260px);
+    left: auto;
+    right: auto;
+    top: auto;
+    transform: none;
+  }
+  .mood-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .mood-pose {
+    min-height: 74px;
+    padding: 7px 4px;
+    border-radius: 18px;
+    background: rgba(255,255,255,.7);
+    border: 1px solid rgba(239,216,207,.82);
+    text-align: center;
+  }
+  .mood-pose img {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 4px;
+  }
+  .mood-pose b {
+    color: var(--primary);
+    font-size: 9px;
+  }
+  .source-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+  }
+  .source-bar span {
+    padding: 9px 13px;
+    border-radius: 999px;
+    color: var(--primary);
+    background: rgba(255,255,255,.7);
+    border: 1px solid rgba(239,216,207,.86);
+    font-size: 12px;
+    font-weight: 850;
+  }
+
+  @media (max-width: 900px) {
+    .slide, .hero, .two-col, .ending { grid-template-columns: 1fr; padding: 36px; }
+    .device-stack { min-height: 520px; transform: scale(.82); transform-origin: top center; }
+    .flow-strip { transform: scale(.78); transform-origin: top center; }
+    .wide-head { display: block; }
+    .pill { display: inline-block; margin-top: 18px; }
+  }
+</style>
+</head>
+<body>
+  <section class="slide slide--opening" data-slide="1">
+    <div class="breathing-ball"><img src="assets/reference-pic/logo.jpg" alt="HearHer logo"></div>
+    <div class="opening-kicker">HEAR HER · 听见妈妈</div>
+    <h1 class="opening-title">胎教音乐、哄睡白噪音、早教儿歌……<br><span>妈妈自己的音乐，在哪里？</span></h1>
+    <p class="opening-sub">面向孕期、待产、产后与育儿期女性，用 AI 音乐回应妈妈此刻的疼痛、不安、紧绷与睡眠破碎，陪伴妈妈和宝宝的成长。</p>
+  </section>
+
+  <section class="slide" data-slide="2">
+    <div class="support-layout">
+      <div class="copy">
+        <p class="eyebrow">MARKET GAP</p>
+        <h2>母婴音乐很多，<br>但多数不是为妈妈设计。</h2>
+        <p class="lead">常见母婴音乐更像“给宝宝听”的内容：儿歌、早教音乐、胎教古典乐、白噪音和摇篮曲。它们满足了安抚和教育，却很少问妈妈此刻是否真的想听、是否可控、是否适合她的身体状态。</p>
+        <p class="body">HearHer 的切入点不是再做一个播放列表，而是把音乐变成理解妈妈的状态工具。</p>
+        <div class="source-bar"><span>100 条市场样本</span><span>平台歌单 81%</span><span>睡眠 33</span><span>焦虑 31</span><span>放松词 56 次</span></div>
+      </div>
+      <div class="market-grid">
+        <div class="soft-card"><b>儿歌 / 早教</b><p>偏明亮、节奏明确，宝宝导向强，妈妈常是陪听者。</p></div>
+        <div class="soft-card"><b>胎教音乐</b><p>常以古典乐和轻音乐为主，但缺少妈妈状态判断。</p></div>
+        <div class="soft-card"><b>白噪安抚</b><p>解决宝宝睡眠，却可能对妈妈显得机械和不可解释。</p></div>
+        <div class="soft-card"><b>摇篮曲</b><p>温柔但场景单一，难覆盖疼痛、焦虑和恢复期变化。</p></div>
+        <div class="soft-card"><b>妈妈喜欢吗</b><p>产品很少把妈妈的音乐偏好作为第一变量。</p></div>
+        <div class="soft-card"><b>是否可控</b><p>缺少安全边界、阶段策略和听后反馈闭环。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide wide" data-slide="3">
+    <div class="wide-head">
+      <div>
+        <p class="eyebrow">TIMELINE CARDS</p>
+        <h2>从怀孕到育儿，妈妈的烦恼不是一条直线。</h2>
+        <p class="body">我们把孕产时间轴拆成阶段化卡片：每个阶段只展示最可能出现的身体不适和情绪状态，让妈妈不用在一大堆选项里找自己。</p>
+      </div>
+      <p class="pill">从怀孕 → 分娩 → 产后</p>
+    </div>
+    <div class="timeline-board">
+      <div class="timeline-line"></div>
+      <div class="timeline-row">
+        <div class="timeline-node"><b>孕早期</b><p>激素变化和不确定感最强，身体还没完全适应。</p><span>孕吐厌食</span><span>容易累</span><span>焦虑失眠</span><span>不确定担忧</span></div>
+        <div class="timeline-node"><b>孕中期</b><p>身体变化开始变明显，妈妈也会重新认识自己。</p><span>腰酸背痛</span><span>皮肤不适</span><span>身体变化</span><span>情绪波动</span></div>
+        <div class="timeline-node"><b>孕晚期</b><p>行动、睡眠、胎动和分娩担心一起叠加。</p><span>水肿沉重</span><span>行动不便</span><span>胎动担心</span><span>身体紧绷</span></div>
+        <div class="timeline-node"><b>待产准备</b><p>临近分娩时，疼痛预期和就医环境会放大紧张。</p><span>宫缩疼</span><span>就医紧张</span><span>分娩焦虑</span><span>睡不好</span></div>
+        <div class="timeline-node"><b>产后0-7天</b><p>身体恢复、哺乳和情绪波动同时发生。</p><span>宫缩痛</span><span>切口疼痛</span><span>乳房涨痛</span><span>想哭易泪</span></div>
+        <div class="timeline-node"><b>产后1-6周</b><p>疲惫、夜醒和身份变化开始进入日常。</p><span>容易累</span><span>腰酸背痛</span><span>哺乳挫败</span><span>亲子联结困难</span></div>
+        <div class="timeline-node"><b>产后6-12周+</b><p>恢复进入长线，身体陌生感和睡眠问题仍会反复。</p><span>盆底肌焦虑</span><span>身体变化</span><span>焦虑失眠</span><span>长期疲惫</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-slide="4">
+    <div class="support-layout">
+      <div class="copy">
+        <p class="eyebrow">KNOWLEDGE ROUTE</p>
+        <h2>解决方案：<br>用知识库把音乐变成陪伴。</h2>
+        <p class="lead">HearHer 不让模型凭感觉推荐，而是把“阶段、状态、安全、动作、音乐策略、正念文案”拆进知识库，再由 RAG 串联。</p>
+        <p class="body">安全规则优先，其次是当前状态，再考虑历史偏好和曲库可用性。</p>
+      </div>
+      <div class="knowledge-map">
+        <div class="soft-card"><b>时间轴库</b><p>定义孕早期到产后恢复期的阶段和状态卡入口。</p></div>
+        <div class="soft-card"><b>状态库</b><p>把疼痛、不适、不安、情绪、恢复等状态归类。</p></div>
+        <div class="soft-card"><b>正念文案</b><p>用 6 个情绪贴纸提供轻量、非评判的引导。</p></div>
+        <div class="soft-card"><b>动作修复</b><p>只推荐低负担视觉提示，不做训练教学。</p></div>
+        <div class="soft-card"><b>音乐策略</b><p>管理自然声、古典器乐、摇篮曲、声景和人声比例。</p></div>
+        <div class="soft-card"><b>RAG 编排</b><p>把不同库连接成可解释、可追溯的推荐链路。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide two-col" data-slide="5">
+    <div class="phone-pair">
+      <figure class="render-phone ios2-device">
+        <div class="iphone-screen">
+          <div class="ios ios2">
+            <div class="status"><span>9:41</span><span>●</span></div>
+            <div class="hh-appbar"><i>‹</i><b>播放中</b></div>
+            <div class="panel status-card soft">
+              <h4 class="ios-card-title">夜间低刺激声音陪伴</h4>
+              <p class="muted">先不用强迫自己睡着，我们让身体被托住。</p>
+              <div class="music-tags"><span>轻柔水声</span><span>无人声</span><span>慢慢变轻</span><span>宝宝在旁也适合</span></div>
+            </div>
+            <div class="orb"><span class="play">▶</span></div>
+            <p class="breath-text">吸 4 秒 · 呼 6 秒</p>
+            <div class="breath-progress"><i></i></div>
+            <div class="ios-control-row">
+              <div><b>换一段</b><span>保留当前状态，换一首更合适的。</span></div>
+              <div><b>轻一点</b><span>降低刺激，保留陪伴感。</span></div>
+            </div>
+            <div class="panel status-card soft section">
+              <p class="summary-copy">为什么推荐这段？</p>
+              <p class="muted">它用了轻柔水声，结尾会慢慢变轻，不会突然打断你。</p>
+            </div>
+          </div>
+        </div>
+      </figure>
+      <figure class="render-phone ios2-device">
+        <div class="iphone-screen">
+          <div class="ios ios2">
+            <div class="status"><span>9:41</span><span>●</span></div>
+            <div class="hh-appbar"><i>‹</i><b>陪伴报告</b></div>
+            <h4 class="ios-card-title">本次音乐陪伴</h4>
+            <p class="summary-copy">这次被听见的时刻，可以被轻轻保存下来。</p>
+            <img class="hero-img recovery-hero section" src="assets/images/recovery-card-illustration.png" alt="陪伴报告插画">
+            <div class="panel status-card soft section">
+              <p class="change-row"><b>状态</b><span>焦虑失眠 → 舒缓</span></p>
+              <p class="change-row" style="margin-top:7px;"><b>情绪</b><span>紧张 → 平静</span></p>
+              <p class="change-row" style="margin-top:7px;"><b>疼痛感</b><span>未记录</span></p>
+            </div>
+            <p class="summary-copy section">本次声音元素</p>
+            <div class="pill-row section"><span>轻柔水声</span><span>无人声</span><span>慢慢变轻</span></div>
+            <button class="primary-btn">保存到记忆</button>
+            <div class="save-actions"><button>再听一次</button><button>返回陪伴</button></div>
+          </div>
+        </div>
+      </figure>
+    </div>
+    <div class="copy">
+      <p class="eyebrow">PLAYING + ACTION</p>
+      <h2>音乐播放保留简单，<br>动作指导变成视觉陪伴。</h2>
+      <p class="lead">除了呼吸球，系统会根据状态给出侧卧休息、肩颈释放、足踝泵、骨盆前后倾等低负担动作提示；结束后生成陪伴报告，解释这次为什么推荐。</p>
+      <div class="action-gallery">
+        <div class="action-tile"><img src="assets/actions/breath-side-lying.png" alt="侧卧休息"><b>侧卧休息</b></div>
+        <div class="action-tile"><img src="assets/actions/exercise-shoulder.png" alt="肩颈释放"><b>肩颈释放</b></div>
+        <div class="action-tile"><img src="assets/actions/exercise-ankle.png" alt="足踝泵"><b>足踝泵</b></div>
+        <div class="action-tile"><img src="assets/actions/breath-360.png" alt="呼吸球"><b>静息陪伴</b></div>
+        <div class="action-tile"><img src="assets/actions/breath-pelvic.png" alt="盆底放松"><b>盆底放松</b></div>
+        <div class="action-tile"><img src="assets/actions/breath-pelvic-tilt.png" alt="骨盆前后倾"><b>骨盆前后倾</b></div>
+        <div class="action-tile"><img src="assets/actions/breath-wall.png" alt="靠墙呼吸"><b>靠墙呼吸</b></div>
+        <div class="action-tile"><img src="assets/actions/exercise-wrist-jaw.png" alt="手腕和下颌放松"><b>手腕下颌</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-slide="6">
+    <div class="support-layout">
+      <div class="copy">
+        <p class="eyebrow">MEMBERSHIP</p>
+        <h2>会员不是挡在前面，<br>而是承接长期陪伴。</h2>
+        <p class="lead">核心体验先免费跑通；当妈妈愿意回来，会员提供长期记录、陪伴报告、正念引导和树洞出口。</p>
+        <div class="member-grid">
+          <div class="soft-card"><b>状态记录</b><p>6 个情绪贴纸记录今日状态，形成轻量趋势。</p></div>
+          <div class="soft-card"><b>陪伴报告</b><p>保存每次音乐陪伴前后的状态和推荐理由。</p></div>
+          <div class="soft-card"><b>正念引导</b><p>用短句帮助妈妈在备孕、孕期和产后先稳定下来。</p></div>
+          <div class="soft-card"><b>妈妈树洞</b><p>复用文字和语音输入，给情绪一个出口，不强行推荐音乐。</p></div>
+        </div>
+      </div>
+      <div class="phone-pair">
+        <figure class="render-phone ios2-device">
+          <div class="iphone-screen">
+            <div class="ios ios2">
+              <div class="status"><span>9:41</span><span>●</span></div>
+              <div class="titlebar"><h3>状态</h3></div>
+              <div class="panel status-card">
+                <h4 class="ios-card-title">今天更接近哪一种？</h4>
+                <p class="summary-copy section">不用填复杂量表，先用贴纸保存此刻。</p>
+                <div class="mood-grid">
+                  <div class="mood-pose"><img src="assets/emotions-poses/mood-calm.png" alt="平静"><b>平静</b></div>
+                  <div class="mood-pose"><img src="assets/emotions-poses/mood-tense.png" alt="紧张"><b>紧张</b></div>
+                  <div class="mood-pose"><img src="assets/emotions-poses/mood-low.png" alt="低落"><b>低落</b></div>
+                  <div class="mood-pose"><img src="assets/emotions-poses/mood-irritable.png" alt="烦躁"><b>烦躁</b></div>
+                  <div class="mood-pose"><img src="assets/emotions-poses/mood-tired.png" alt="疲惫"><b>疲惫</b></div>
+                  <div class="mood-pose"><img src="assets/emotions-poses/mood-happy.png" alt="愉悦"><b>愉悦</b></div>
+                </div>
+              </div>
+              <div class="panel status-card soft section">
+                <h4 class="ios-card-title" style="font-size:15px;">正念引导</h4>
+                <p class="muted">把注意力放到呼气上，先让肩膀往下掉一点。</p>
+              </div>
+              <button class="primary-btn">保存今天状态</button>
+              <div class="tabbar"><span class="on">状态</span><span>陪伴</span><span>记忆</span></div>
+            </div>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide wide" data-slide="7">
+    <div class="wide-head">
+      <div>
+        <p class="eyebrow">LONG-TERM COMPANION</p>
+        <h2>妈妈习惯了 HearHer，宝宝出生后也能继续用。</h2>
+        <p class="body">市场样本里“妈妈+宝宝”共听从 10% 增至 16%，“陪伴”从 4 次增至 19 次。HearHer 可以顺着妈妈已经建立的使用习惯，延展到亲子共听和宝宝安抚。</p>
+      </div>
+      <p class="pill">自己听 / 和宝宝一起 / 宝宝听</p>
+    </div>
+    <div class="mode-grid">
+      <div class="soft-card"><b>自己听</b><p>围绕疼痛、焦虑、疲惫、睡眠和恢复，优先照顾妈妈。</p></div>
+      <div class="soft-card"><b>和宝宝一起听</b><p>适合一起放松、亲密连接、共同休息，声音保持轻柔。</p></div>
+      <div class="soft-card"><b>宝宝听</b><p>围绕宝宝哭闹、入睡、打嗝不适、喂奶节奏和白噪安抚。</p></div>
+      <div class="soft-card"><b>家庭入口</b><p>让伴侣也能理解妈妈和宝宝此刻需要什么陪伴。</p></div>
+    </div>
+    <div class="source-bar"><span>妈妈中心 72%</span><span>妈妈+宝宝 16%</span><span>亲子共听增长</span><span>陪伴概念增长近 5 倍</span></div>
+  </section>
+
+  <section class="slide" data-slide="8">
+    <div class="support-layout">
+      <div class="copy">
+        <p class="eyebrow">BUSINESS VALUE</p>
+        <h2>商业化不是卖歌，<br>而是沉淀母婴音乐基础设施。</h2>
+        <p class="lead">知识库显示：睡眠、焦虑、分娩准备、产后修复、哺乳放松都已经有明确市场语料，但中文市场仍缺少场景化、状态化的音乐入口。</p>
+        <p class="body">当状态、曲库、反馈和安全边界被结构化后，HearHer 可以成为母婴平台、音乐平台和内容服务之间的连接层。</p>
+      </div>
+      <div class="business-grid">
+        <div class="soft-card"><b>会员订阅</b><p>长期记录、更多曲库、收藏偏好、陪伴报告。</p></div>
+        <div class="soft-card"><b>场景音乐包</b><p>孕期、待产、产后恢复、夜奶、哺乳等可控场景包。</p></div>
+        <div class="soft-card"><b>平台合作</b><p>对接 QQ 音乐等曲库，把推荐策略变成桥接能力。</p></div>
+        <div class="soft-card"><b>专家内容</b><p>与助产士、心理咨询、运动修复内容结合，提高信任度。</p></div>
+      </div>
+      <div class="source-bar"><span>产后样本 55</span><span>孕期样本 40</span><span>哺乳期 26</span><span>产后修复 16</span><span>哺乳放松新增聚类</span></div>
+    </div>
+  </section>
+
+  <section class="slide science-frame" data-slide="9">
+    <div class="copy" style="width:min(1240px,100%);">
+      <p class="eyebrow">HUMANISTIC VALUE</p>
+      <h2>音乐的潜在价值，不止“好听”。</h2>
+      <p class="lead" style="max-width:980px;">从莫扎特理论、古典乐启发，到现代音乐治疗和情绪调节研究，音乐都在探索对记忆、创造力、情绪和亲子关系的长期影响。</p>
+      <p class="body" style="max-width:980px;">我们的知识库也记录了市场表达的变化：英文平台已经出现 “Sleep Music for New Moms”“Postpartum Anxiety Relief” 这类更精确的命名，而中文平台仍大量停留在“孕期放松”“胎教音乐”。</p>
+      <div class="value-grid">
+        <div class="soft-card"><b>给妈妈</b><p>在长线备战中保持愉悦、稳定和被理解的心态。</p></div>
+        <div class="soft-card"><b>给宝宝</b><p>让声音成为亲子关系中温柔、可重复的连接方式。</p></div>
+        <div class="soft-card"><b>给家庭</b><p>把“妈妈也需要被照顾”变成可见、可分享的体验。</p></div>
+        <div class="soft-card"><b>给音乐</b><p>让音乐从消费内容，变成具有人文关怀的日常陪伴。</p></div>
+      </div>
+      <div class="value-quote">HearHer 想证明：音乐不只是给宝宝听的背景声，也可以是妈妈照顾自己的第一步。</div>
+      <div class="source-bar"><span>古典 / 莫扎特</span><span>音乐治疗研究</span><span>社区自然语言</span><span>英文平台精确命名</span><span>中文场景化蓝海</span></div>
+    </div>
+  </section>
+
+  <section class="slide ending" data-slide="10">
+    <div class="copy">
+      <div class="logo-mark"><img src="assets/reference-pic/logo.jpg" alt="HearHer logo"></div>
+      <h2>让每一次播放，<br>都更像一次被理解后的陪伴。</h2>
+      <p class="lead">听见妈妈，从一段音乐开始。</p>
+      <p class="body">面向孕期、待产、产后和育儿期女性的 AI 音乐陪伴产品。</p>
+    </div>
+  </section>
+
+  <div class="counter" id="counter">1 / 10</div>
+  <div class="slide-dots" id="slideDots" aria-label="页面位置">
+    <button class="dot active" type="button" aria-label="第 1 页"></button>
+    <button class="dot" type="button" aria-label="第 2 页"></button>
+    <button class="dot" type="button" aria-label="第 3 页"></button>
+    <button class="dot" type="button" aria-label="第 4 页"></button>
+    <button class="dot" type="button" aria-label="第 5 页"></button>
+    <button class="dot" type="button" aria-label="第 6 页"></button>
+    <button class="dot" type="button" aria-label="第 7 页"></button>
+    <button class="dot" type="button" aria-label="第 8 页"></button>
+    <button class="dot" type="button" aria-label="第 9 页"></button>
+    <button class="dot" type="button" aria-label="第 10 页"></button>
+  </div>
+
+<script>
+  const slides = [...document.querySelectorAll(".slide")];
+  const counter = document.getElementById("counter");
+  const dots = [...document.querySelectorAll(".slide-dots .dot")];
+  function currentIndex() {
+    const y = scrollY + innerHeight / 2;
+    return slides.findIndex(s => y >= s.offsetTop && y < s.offsetTop + s.offsetHeight);
+  }
+  function update() {
+    const i = Math.max(0, currentIndex());
+    counter.textContent = `${i + 1} / ${slides.length}`;
+    dots.forEach((dot, index) => dot.classList.toggle("active", index === i));
+    const dark = slides[i].classList.contains("slide--opening") || slides[i].classList.contains("hero") || slides[i].classList.contains("ending");
+    counter.style.color = dark ? "rgba(255,255,255,.72)" : "#8d817c";
+    counter.style.background = dark ? "rgba(255,255,255,.1)" : "rgba(255,255,255,.72)";
+  }
+  addEventListener("scroll", update, { passive: true });
+  dots.forEach((dot, index) => {
+    dot.addEventListener("click", () => slides[index].scrollIntoView({ behavior: "smooth" }));
+  });
+  addEventListener("keydown", (event) => {
+    const i = Math.max(0, currentIndex());
+    let target = i;
+    if (["ArrowDown", "PageDown", "j", " "].includes(event.key)) target = Math.min(slides.length - 1, i + 1);
+    if (["ArrowUp", "PageUp", "k"].includes(event.key)) target = Math.max(0, i - 1);
+    if (target !== i) {
+      event.preventDefault();
+      slides[target].scrollIntoView({ behavior: "smooth" });
+    }
+  });
+  update();
+</script>
+</body>
+</html>
